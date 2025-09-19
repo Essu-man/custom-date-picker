@@ -1,4 +1,4 @@
-# Custom Date Picker
+# essun-dp
 
 A beautiful, customizable date picker component for React with Tailwind CSS support. Features a modern gradient design with smooth animations and excellent user experience.
 
@@ -16,7 +16,7 @@ A beautiful, customizable date picker component for React with Tailwind CSS supp
 ## Installation
 
 ```bash
-npm install custom-date-picker
+npm install essun-dp
 ```
 
 ### Peer Dependencies
@@ -33,7 +33,7 @@ npm install react react-dom date-fns lucide-react
 
 ```tsx
 import React, { useState } from 'react';
-import { CustomDatePicker } from 'custom-date-picker';
+import { CustomDatePicker } from 'essun-dp';
 
 function App() {
   const [selectedDate, setSelectedDate] = useState<Date>();
@@ -56,7 +56,7 @@ function App() {
 'use client';
 
 import React, { useState } from 'react';
-import { CustomDatePicker } from 'custom-date-picker';
+import { CustomDatePicker } from 'essun-dp';
 
 export default function MyPage() {
   const [date, setDate] = useState<Date>();
@@ -121,7 +121,7 @@ Then add the component to your Tailwind config:
 module.exports = {
   content: [
     "./src/**/*.{js,ts,jsx,tsx}",
-    "./node_modules/custom-date-picker/**/*.{js,ts,jsx,tsx}",
+    "./node_modules/essun-dp/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {},
