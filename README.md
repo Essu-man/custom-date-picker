@@ -23,8 +23,15 @@ npm install essun-dp
 
 Make sure you have these peer dependencies installed in your project:
 
+**For React/Next.js:**
 ```bash
 npm install react react-dom date-fns lucide-react
+```
+
+**For React Native/Expo:**
+```bash
+npm install react-native date-fns
+# Note: lucide-react is not needed for React Native version
 ```
 
 ## Usage
@@ -75,7 +82,49 @@ export default function MyPage() {
 }
 ```
 
+### With React Native/Expo
+
+```tsx
+import React, { useState } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { CustomDatePickerNative } from 'essun-dp';
+
+export default function MyScreen() {
+  const [date, setDate] = useState<Date>();
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Select a Date</Text>
+      <CustomDatePickerNative
+        value={date}
+        onChange={setDate}
+        placeholder="Choose your date"
+        style={styles.picker}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+  picker: {
+    width: '100%',
+  },
+});
+```
+
 ## Props
+
+### Web Version (CustomDatePicker)
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -83,6 +132,16 @@ export default function MyPage() {
 | `onChange` | `(date: Date \| undefined) => void` | - | Callback function when date changes |
 | `placeholder` | `string` | `"Select date"` | Placeholder text for the input |
 | `className` | `string` | - | Additional CSS classes |
+| `disabled` | `boolean` | `false` | Whether the date picker is disabled |
+
+### React Native Version (CustomDatePickerNative)
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `Date \| undefined` | `undefined` | The currently selected date |
+| `onChange` | `(date: Date \| undefined) => void` | - | Callback function when date changes |
+| `placeholder` | `string` | `"Select date"` | Placeholder text for the input |
+| `style` | `ViewStyle` | - | Additional React Native styles |
 | `disabled` | `boolean` | `false` | Whether the date picker is disabled |
 
 ## Styling
