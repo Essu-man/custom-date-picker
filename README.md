@@ -1,0 +1,157 @@
+# Custom Date Picker
+
+A beautiful, customizable date picker component for React with Tailwind CSS support. Features a modern gradient design with smooth animations and excellent user experience.
+
+## Features
+
+- 🎨 Beautiful gradient design with modern UI
+- 📱 Fully responsive and mobile-friendly
+- ⚡ Built with React and TypeScript
+- 🎯 Tailwind CSS styling
+- 📅 Date-fns integration for robust date handling
+- 🎭 Lucide React icons
+- ♿ Accessible and keyboard-friendly
+- 🎪 Smooth animations and transitions
+
+## Installation
+
+```bash
+npm install custom-date-picker
+```
+
+### Peer Dependencies
+
+Make sure you have these peer dependencies installed in your project:
+
+```bash
+npm install react react-dom date-fns lucide-react
+```
+
+## Usage
+
+### Basic Usage
+
+```tsx
+import React, { useState } from 'react';
+import { CustomDatePicker } from 'custom-date-picker';
+
+function App() {
+  const [selectedDate, setSelectedDate] = useState<Date>();
+
+  return (
+    <div className="p-8">
+      <CustomDatePicker
+        value={selectedDate}
+        onChange={setSelectedDate}
+        placeholder="Select a date"
+      />
+    </div>
+  );
+}
+```
+
+### With Next.js
+
+```tsx
+'use client';
+
+import React, { useState } from 'react';
+import { CustomDatePicker } from 'custom-date-picker';
+
+export default function MyPage() {
+  const [date, setDate] = useState<Date>();
+
+  return (
+    <div className="container mx-auto p-8">
+      <h1 className="text-2xl font-bold mb-4">Select a Date</h1>
+      <CustomDatePicker
+        value={date}
+        onChange={setDate}
+        placeholder="Choose your date"
+        className="max-w-sm"
+      />
+    </div>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `Date \| undefined` | `undefined` | The currently selected date |
+| `onChange` | `(date: Date \| undefined) => void` | - | Callback function when date changes |
+| `placeholder` | `string` | `"Select date"` | Placeholder text for the input |
+| `className` | `string` | - | Additional CSS classes |
+| `disabled` | `boolean` | `false` | Whether the date picker is disabled |
+
+## Styling
+
+The component uses Tailwind CSS classes and includes a beautiful gradient design. The main colors used are:
+
+- Primary green: `#04A84A`
+- Dark green: `#038A3F`
+- Various gray shades for text and borders
+
+### Custom Styling
+
+You can override the default styles by passing custom classes:
+
+```tsx
+<CustomDatePicker
+  value={date}
+  onChange={setDate}
+  className="w-full max-w-md"
+/>
+```
+
+## Tailwind CSS Setup
+
+Make sure your project has Tailwind CSS configured. If you're using Next.js, you can install it with:
+
+```bash
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+```
+
+Then add the component to your Tailwind config:
+
+```js
+// tailwind.config.js
+module.exports = {
+  content: [
+    "./src/**/*.{js,ts,jsx,tsx}",
+    "./node_modules/custom-date-picker/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+```
+
+## Development
+
+To build the package locally:
+
+```bash
+npm run build
+```
+
+To watch for changes during development:
+
+```bash
+npm run dev
+```
+
+## License
+
+MIT
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## Support
+
+If you encounter any issues or have questions, please open an issue on GitHub.

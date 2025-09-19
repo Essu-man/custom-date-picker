@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Date Picker Test</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/date-fns@2.30.0/index.js"></script>
+    <script src="https://unpkg.com/lucide-react@0.294.0/dist/umd/lucide-react.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./dist/index.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script>
+        const { useState } = React;
+        const { CustomDatePicker } = window.CustomDatePicker || {};
+        
+        function App() {
+            const [date, setDate] = useState();
+            
+            return React.createElement('div', {
+                className: 'p-8 max-w-md mx-auto'
+            }, [
+                React.createElement('h1', {
+                    key: 'title',
+                    className: 'text-2xl font-bold mb-4'
+                }, 'Custom Date Picker Test'),
+                React.createElement(CustomDatePicker, {
+                    key: 'picker',
+                    value: date,
+                    onChange: setDate,
+                    placeholder: 'Select a date'
+                }),
+                React.createElement('p', {
+                    key: 'selected',
+                    className: 'mt-4 text-gray-600'
+                }, `Selected: ${date ? date.toLocaleDateString() : 'None'}`)
+            ]);
+        }
+        
+        ReactDOM.render(React.createElement(App), document.getElementById('root'));
+    </script>
+</body>
+</html>
